@@ -1,0 +1,42 @@
+id: backup-file-exposure
+
+info:
+  name: Backup File Exposure
+  author: HayTree
+  severity: high
+  description: Detects exposed backup files that may contain sensitive data
+  tags: backup,exposure,bugbounty
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/backup.sql"
+      - "{{BaseURL}}/database.sql"
+      - "{{BaseURL}}/db.sql"
+      - "{{BaseURL}}/backup.zip"
+      - "{{BaseURL}}/site.zip"
+      - "{{BaseURL}}/backup.tar.gz"
+      - "{{BaseURL}}/www.zip"
+      - "{{BaseURL}}/backup.bak"
+      - "{{BaseURL}}/config.bak"
+      - "{{BaseURL}}/.git/config"
+      - "{{BaseURL}}/.git/HEAD"
+      - "{{BaseURL}}/.svn/entries"
+      - "{{BaseURL}}/composer.json"
+      - "{{BaseURL}}/package.json"
+
+    stop-at-first-match: true
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "CREATE TABLE"
+          - "INSERT INTO"
+          - "[core]"
+          - "ref:"
+          - "\"dependencies\""
+        condition: or

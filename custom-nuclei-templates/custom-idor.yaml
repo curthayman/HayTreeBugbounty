@@ -1,0 +1,32 @@
+id: custom-idor-check
+
+info:
+  name: Custom IDOR Detection
+  author: ReconHunter
+  severity: high
+  description: Detects potential IDOR vulnerabilities
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/user/{{user_id}}"
+    
+    payloads:
+      user_id:
+        - 1
+        - 2
+        - 100
+        - 999
+    
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      
+      - type: word
+        words:
+          - "user"
+          - "email"
+          - "id"
+        condition: or

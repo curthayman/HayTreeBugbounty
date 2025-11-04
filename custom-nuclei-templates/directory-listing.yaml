@@ -1,0 +1,34 @@
+id: directory-listing-enabled
+
+info:
+  name: Directory Listing Enabled
+  author: HayTree
+  severity: low
+  description: Detects directories with listing enabled
+  tags: listing,exposure,bugbounty
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/uploads/"
+      - "{{BaseURL}}/files/"
+      - "{{BaseURL}}/images/"
+      - "{{BaseURL}}/assets/"
+      - "{{BaseURL}}/backup/"
+      - "{{BaseURL}}/static/"
+      - "{{BaseURL}}/media/"
+      - "{{BaseURL}}/admin/uploads/"
+
+    stop-at-first-match: true
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "Index of /"
+          - "Directory listing for"
+          - "Parent Directory"
+        condition: or

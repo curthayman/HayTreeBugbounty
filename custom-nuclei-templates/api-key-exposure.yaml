@@ -1,0 +1,39 @@
+id: api-key-in-response
+
+info:
+  name: API Keys in Response
+  author: HayTree
+  severity: critical
+  description: Detects API keys, tokens, and secrets exposed in responses
+  tags: apikey,secrets,bugbounty
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+      - "{{BaseURL}}/config.json"
+      - "{{BaseURL}}/settings.json"
+      - "{{BaseURL}}/api/config"
+      - "{{BaseURL}}/app.js"
+      - "{{BaseURL}}/main.js"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: regex
+        regex:
+          - "(?i)(api[_-]?key|apikey|api[_-]?secret)[\s]*[:=][\s]*['\"]?[a-zA-Z0-9_\\-]{20,}['\"]?"
+          - "(?i)(secret[_-]?key|secretkey)[\s]*[:=][\s]*['\"]?[a-zA-Z0-9_\\-]{20,}['\"]?"
+          - "(?i)(access[_-]?token|accesstoken)[\s]*[:=][\s]*['\"]?[a-zA-Z0-9_\\-]{20,}['\"]?"
+          - "(?i)sk_live_[a-zA-Z0-9]{24,}"  # Stripe
+          - "(?i)AIza[a-zA-Z0-9_\\-]{35}"   # Google
+          - "(?i)AKIA[a-zA-Z0-9]{16}"       # AWS
+        condition: or
+
+    extractors:
+      - type: regex
+        regex:
+          - "(?i)(api[_-]?key|secret|token)[\\s]*[:=][\\s]*['\"]?[a-zA-Z0-9_\\-]+['\"]?"

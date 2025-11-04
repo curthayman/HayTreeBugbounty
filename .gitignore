@@ -1,0 +1,87 @@
+# Recon Results (Don't commit scan data)
+recon_results/
+*.txt
+*.json
+*.csv
+
+# Scan outputs
+*_scan.txt
+*_findings.txt
+*_vulnerabilities.txt
+cablefax*.txt
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Temporary Files
+*.tmp
+*.bak
+*.backup
+*.log
+temp/
+tmp/
+
+# Config Files with Sensitive Data
+config.ini.local
+provider-config.yaml
+*-config-local.*
+
+# API Keys and Secrets
+*.key
+*.pem
+*.env
+.env.local
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Resume/Cache Files
+resume.cfg
+.cache/
+
+# Keep these files in subdirectories
+!custom-nuclei-templates/*.yaml
+!custom-nuclei-templates/README.md

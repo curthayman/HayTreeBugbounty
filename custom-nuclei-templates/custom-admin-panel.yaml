@@ -1,0 +1,32 @@
+id: admin-panel-detection
+
+info:
+  name: Admin Panel Discovery
+  author: ReconHunter
+  severity: info
+  description: Discovers admin panels and login pages
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/admin"
+      - "{{BaseURL}}/administrator"
+      - "{{BaseURL}}/admin.php"
+      - "{{BaseURL}}/wp-admin"
+      - "{{BaseURL}}/adminpanel"
+      - "{{BaseURL}}/admin-login"
+    
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+          - 401
+          - 403
+      
+      - type: word
+        words:
+          - "login"
+          - "admin"
+          - "dashboard"
+        condition: or

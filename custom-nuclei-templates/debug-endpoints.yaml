@@ -1,0 +1,41 @@
+id: debug-endpoints-exposure
+
+info:
+  name: Debug Endpoints Exposure
+  author: HayTree
+  severity: medium
+  description: Detects exposed debug and development endpoints
+  tags: debug,exposure,bugbounty
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/debug"
+      - "{{BaseURL}}/.env"
+      - "{{BaseURL}}/phpinfo.php"
+      - "{{BaseURL}}/test"
+      - "{{BaseURL}}/debug.log"
+      - "{{BaseURL}}/error.log"
+      - "{{BaseURL}}/console"
+      - "{{BaseURL}}/_debug"
+      - "{{BaseURL}}/api/debug"
+      - "{{BaseURL}}/swagger"
+      - "{{BaseURL}}/graphql"
+      - "{{BaseURL}}/playground"
+
+    stop-at-first-match: true
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        words:
+          - "debug"
+          - "phpinfo"
+          - "environment"
+          - "swagger"
+          - "graphql"
+          - "playground"
+        condition: or

@@ -1,0 +1,37 @@
+id: open-redirect-check
+
+info:
+  name: Open Redirect Detection
+  author: HayTree
+  severity: medium
+  description: Detects potential open redirect vulnerabilities
+  tags: redirect,bugbounty
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/redirect?url=https://evil.com"
+      - "{{BaseURL}}/?redirect=https://evil.com"
+      - "{{BaseURL}}/?next=https://evil.com"
+      - "{{BaseURL}}/?return=https://evil.com"
+      - "{{BaseURL}}/?continue=https://evil.com"
+      - "{{BaseURL}}/login?next=https://evil.com"
+      - "{{BaseURL}}/logout?redirect=https://evil.com"
+
+    stop-at-first-match: true
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 301
+          - 302
+          - 303
+          - 307
+          - 308
+
+      - type: word
+        part: header
+        words:
+          - "Location: https://evil.com"
+          - "Location: //evil.com"
+        condition: or

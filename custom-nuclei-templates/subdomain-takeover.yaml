@@ -1,0 +1,48 @@
+id: subdomain-takeover-detection
+
+info:
+  name: Subdomain Takeover Detection
+  author: HayTree
+  severity: critical
+  description: Detects potential subdomain takeover vulnerabilities
+  tags: takeover,subdomain,bugbounty
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+
+    matchers-condition: or
+    matchers:
+      # GitHub Pages
+      - type: word
+        words:
+          - "There isn't a GitHub Pages site here"
+          - "For root URLs (like http://example.com/) you must provide an index.html file"
+        condition: or
+
+      # AWS S3
+      - type: word
+        words:
+          - "NoSuchBucket"
+          - "The specified bucket does not exist"
+        condition: or
+
+      # Heroku
+      - type: word
+        words:
+          - "No such app"
+          - "There's nothing here, yet"
+        condition: or
+
+      # Shopify
+      - type: word
+        words:
+          - "Sorry, this shop is currently unavailable"
+        condition: or
+
+      # Tumblr
+      - type: word
+        words:
+          - "Whatever you were looking for doesn't currently exist at this address"
+        condition: or
